@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Connect - Kulaklık Yönetimi</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Login Screen -->
+        <div id="login-screen" class="screen active">
+            <div class="logo-container">
+                <i class="fa-solid fa-headphones-simple logo-icon"></i>
+            </div>
+            <div class="form-container">
+                <div class="input-group">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input type="email" placeholder="Email (Gmail)" id="login-email">
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" placeholder="Şifre" id="login-password">
+                    <i class="fa-regular fa-eye toggle-password"></i>
+                </div>
+                <button class="primary-btn" onclick="navigateTo('home-screen')">Giriş Yap</button>
+                
+                <div class="social-login">
+                    <button class="social-btn apple-btn">
+                        <i class="fa-brands fa-apple"></i> Apple ile Giriş
+                    </button>
+                    <button class="social-btn google-btn">
+                        <i class="fa-brands fa-google"></i> Google ile Giriş
+                    </button>
+                </div>
+                
+                <button class="text-btn" onclick="navigateTo('register-screen')">KAYIT OL</button>
+            </div>
+        </div>
+
+        <!-- Register Screen -->
+        <div id="register-screen" class="screen">
+            <div class="header">
+                <button class="icon-btn" onclick="navigateTo('login-screen')"><i class="fa-solid fa-chevron-left"></i></button>
+                <h1>KAYIT OL</h1>
+            </div>
+            <div class="form-container scrollable">
+                <div class="input-group">
+                    <input type="text" placeholder="Ad">
+                </div>
+                <div class="input-group">
+                    <input type="text" placeholder="Soyad">
+                </div>
+                <div class="input-group">
+                    <input type="email" placeholder="Email">
+                </div>
+                <div class="input-group phone-input">
+                    <select class="country-code">
+                        <option>+#</option>
+                        <option>+90</option>
+                        <option>+1</option>
+                    </select>
+                    <input type="tel" placeholder="Telefon">
+                </div>
+                <div class="input-group">
+                    <input type="password" placeholder="Şifre">
+                    <i class="fa-regular fa-eye toggle-password"></i>
+                </div>
+                <div class="input-group">
+                    <input type="password" placeholder="Şifre Yeniden">
+                    <i class="fa-regular fa-eye toggle-password"></i>
+                </div>
+                
+                <div class="checkbox-group">
+                    <label class="custom-checkbox">
+                        <input type="checkbox">
+                        <span class="checkmark"></span>
+                        <span class="label-text"><a href="#" onclick="navigateTo('kvkk-screen'); return false;">Aydınlatma ve KVKK</a> metnini okudum ve kabul ediyorum.</span>
+                    </label>
+                    <label class="custom-checkbox">
+                        <input type="checkbox">
+                        <span class="checkmark"></span>
+                        <span class="label-text">Kullanıcı Sözleşmesini kabul ediyorum.</span>
+                    </label>
+                </div>
+
+                <button class="primary-btn" onclick="navigateTo('login-screen')">ÜYELİK OLUŞTUR</button>
+            </div>
+        </div>
+
+        <!-- KVKK Screen -->
+        <div id="kvkk-screen" class="screen">
+            <div class="header">
+                <button class="icon-btn" onclick="navigateTo('register-screen')"><i class="fa-solid fa-chevron-left"></i></button>
+                <h1>KVKK</h1>
+            </div>
+            <div class="content scrollable glass-panel">
+                <p>Kişisel verilerinizin korunması bizim için önemlidir. Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında aydınlatma yükümlülüğümüzün yerine getirilmesi amacıyla hazırlanmıştır.</p>
+                <p>Uygulamamızı kullanırken sağladığınız ad, soyad, e-posta, telefon numarası gibi kişisel verileriniz, yalnızca size daha iyi hizmet sunabilmek, hesap güvenliğinizi sağlamak ve gerekli iletişim süreçlerini yürütmek amacıyla işlenmektedir.</p>
+                <p>Verileriniz, yasal zorunluluklar dışında üçüncü şahıslarla paylaşılmamakta olup, sunucularımızda yüksek güvenlik standartlarıyla korunmaktadır.</p>
+                <p>Kanun kapsamındaki haklarınızı kullanmak ve verilerinizin işlenmesiyle ilgili detaylı bilgi almak için dilediğiniz zaman bizimle iletişime geçebilirsiniz.</p>
+            </div>
+        </div>
+
+        <!-- Home/Devices Screen -->
+        <div id="home-screen" class="screen">
+            <div class="header spread">
+                <button class="icon-btn"><i class="fa-solid fa-bars"></i></button>
+                <h2>Cihazlarım</h2>
+                <div style="width: 40px;"></div> <!-- Spacer for centering -->
+            </div>
+            
+            <div class="content">
+                <div class="device-card glass-panel" onclick="navigateTo('device-details-screen')" style="cursor: pointer;">
+                    <div class="device-icon">
+                        <i class="fa-solid fa-headphones"></i>
+                    </div>
+                    <div class="device-info">
+                        <h3>Premium Kulaklık</h3>
+                        <span class="status online">Bağlı</span>
+                    </div>
+                </div>
+                
+                <button class="secondary-btn action-btn">
+                    <i class="fa-solid fa-location-dot"></i> Kulaklığımı Bul
+                </button>
+                
+                <div class="add-device-card dashed-border">
+                    <i class="fa-solid fa-plus"></i>
+                    <p>Yeni Cihaz Ekle</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Device Details Screen -->
+        <div id="device-details-screen" class="screen">
+            <div class="header spread">
+                <button class="icon-btn" onclick="navigateTo('home-screen')"><i class="fa-solid fa-chevron-left"></i></button>
+                <h2>Premium Kulaklık</h2>
+                <div style="width: 40px;"></div> <!-- Spacer for centering -->
+            </div>
+            
+            <div class="content scrollable" style="padding-bottom: 30px; gap: 15px;">
+                <!-- Top Section -->
+                <div class="glass-panel text-center" style="padding: 30px 20px; display: flex; flex-direction: column; align-items: center;">
+                    <i class="fa-solid fa-headphones" style="font-size: 80px; color: var(--text-light); margin-bottom: 25px;"></i>
+                    <div style="display: flex; justify-content: center; gap: 20px;">
+                        <button class="icon-btn rounded-btn"><i class="fa-solid fa-power-off"></i></button>
+                        <button class="icon-btn rounded-btn"><i class="fa-solid fa-rotate-right"></i></button>
+                        <button class="icon-btn rounded-btn"><i class="fa-solid fa-headphones-simple"></i></button>
+                    </div>
+                </div>
+
+                <!-- Modes Section -->
+                <div class="glass-panel" style="padding: 20px;">
+                    <div class="section-header spread" style="margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center;">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <i class="fa-solid fa-m"></i>
+                            <h3 style="font-size: 18px; font-weight: 500;">Modlar</h3>
+                            <i class="fa-solid fa-circle-info" style="color: var(--text-muted); font-size: 14px;"></i>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
+                        <button class="mode-btn">
+                            <h4>ANC</h4>
+                            <span>Noise Canceling</span>
+                        </button>
+                        <button class="mode-btn">
+                            <h4>Off</h4>
+                            <span>Ambient Aware</span>
+                        </button>
+                        <button class="mode-btn active">
+                            <i class="fa-solid fa-ear-listen" style="font-size: 16px; margin-bottom: 2px;"></i>
+                            <span>TalkThru</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Equalizer Section -->
+                <div class="glass-panel" style="padding: 20px;">
+                    <div class="section-header spread" style="margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center;">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <i class="fa-solid fa-wave-square"></i>
+                            <h3 style="font-size: 18px; font-weight: 500;">Ekolayzer</h3>
+                            <i class="fa-solid fa-circle-info" style="color: var(--text-muted); font-size: 14px;"></i>
+                        </div>
+                        <i class="fa-solid fa-chevron-right" style="color: var(--text-muted);"></i>
+                    </div>
+                    <div class="eq-box" style="height: 120px; border: 1px dashed var(--glass-border); border-radius: 10px; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.2);">
+                        <span style="color: var(--text-muted);">Grafik Alanı</span>
+                    </div>
+                    <div class="eq-controls spread" style="display: flex; justify-content: space-between; align-items: center; background: var(--input-bg); border-radius: 12px; padding: 5px;">
+                        <button class="icon-btn small-btn"><i class="fa-solid fa-chevron-left"></i></button>
+                        <span style="font-weight: 500;">Mod</span>
+                        <button class="icon-btn small-btn"><i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- Button Settings -->
+                <div class="glass-panel" style="padding: 20px;">
+                    <div class="section-header spread" style="display: flex; justify-content: space-between; align-items: center;">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <i class="fa-regular fa-circle-dot"></i>
+                            <h3 style="font-size: 18px; font-weight: 500;">Tuş ayarı</h3>
+                        </div>
+                        <i class="fa-solid fa-chevron-right" style="color: var(--text-muted);"></i>
+                    </div>
+                    <div style="display: flex; justify-content: center; padding: 15px 0 0 0;">
+                        <div style="width: 100px; height: 70px; border: 1px solid var(--glass-border); border-radius: 15px; display: flex; justify-content: center; align-items: center; background: rgba(0,0,0,0.1);">
+                            <i class="fa-solid fa-headphones" style="font-size: 35px; color: var(--text-muted);"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Auto Play & Pause -->
+                <div class="glass-panel spread" style="padding: 20px; display: flex; justify-content: space-between; align-items: center;">
+                    <h3 style="font-size: 16px; font-weight: 500;">Auto Play & Pause</h3>
+                    <label class="toggle-switch">
+                        <input type="checkbox">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+
+                <!-- L/R Balance -->
+                <div class="glass-panel" style="padding: 20px;">
+                    <div class="section-header spread" style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+                        <h3 style="font-size: 16px; font-weight: 500;">Left / Right Balance</h3>
+                        <label class="toggle-switch">
+                            <input type="checkbox">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <span style="font-weight: 500;">L</span>
+                        <input type="range" min="1" max="100" value="50" class="custom-slider">
+                        <span style="font-weight: 500;">R</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
